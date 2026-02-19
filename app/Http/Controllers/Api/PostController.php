@@ -53,30 +53,10 @@ class PostController extends Controller
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
-        $post->delete();
+        $post->forceDelete();
 
         return response()->json([
             'message' => 'Post deleted successfully',
-        ]);
-    }
-
-    public function restore(int $id): JsonResponse
-    {
-        $post = Post::onlyTrashed()->findOrFail($id);
-        $post->restore();
-
-        return response()->json([
-            'message' => 'Post restored successfully',
-            'data' => $post,
-        ]);
-    }
-
-    public function trashed(): JsonResponse
-    {
-        $posts = Post::onlyTrashed()->with('user')->latest()->get();
-
-        return response()->json([
-            'data' => $posts,
         ]);
     }
 }
