@@ -25,13 +25,10 @@ Backend Gym is a Git-based backend practice platform that provides realistic Lar
 ## Getting Started
 
 ```bash
-git clone https://github.com/your-org/backend-gym.git
-cd backend-gym
+git clone https://github.com/J-Isaya/BackEnd-Interview.git
+cd BackEnd-Interview
 
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
+composer setup
 
 # Verify everything is ready
 php artisan gym:check
