@@ -13,7 +13,7 @@ class OrderController extends Controller
 {
     public function index(): JsonResponse
     {
-        $orders = Order::with(['user', 'items.product'])->get();
+        $orders = Order::all();
 
         return response()->json([
             'data' => $orders,
@@ -22,8 +22,6 @@ class OrderController extends Controller
 
     public function show(Order $order): JsonResponse
     {
-        $order->load(['user', 'items.product']);
-
         return response()->json([
             'data' => $order,
         ]);
