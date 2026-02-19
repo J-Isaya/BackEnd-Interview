@@ -13,7 +13,7 @@ class FileUploadController extends Controller
     {
         $file = $request->file('file');
 
-        $path = $file->store('uploads', 'local');
+        $path = $file->store('files', 'local');
 
         $upload = auth()->user()->uploads()->create([
             'original_name' => $file->getClientOriginalName(),
