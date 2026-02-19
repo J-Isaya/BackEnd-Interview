@@ -20,10 +20,14 @@ class PostController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        if (! $request->user()->isEditor()) {
+            return response()->json(['message' => 'Forbidden — editor access required'], 403);
+        }
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'body' => 'required|string',
-            'status' => 'sometimes|in:draft,published',
+            'status' => 'sometimes|in:draft,published,featured',
         ]);
 
         $post = auth()->user()->posts()->create($validated);
@@ -43,8 +47,12 @@ class PostController extends Controller
         ]);
     }
 
-    public function destroy(Post $post): JsonResponse
+    public function destroy(Request $request, Post $post): JsonResponse
     {
+        if (! $request->user()->isAdmin() && $post->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
         $post->delete();
 
         return response()->json([

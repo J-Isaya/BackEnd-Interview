@@ -14,7 +14,7 @@ class SoftDeletePostTest extends TestCase
 
     public function test_user_can_create_a_post(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'editor']);
         Sanctum::actingAs($user);
 
         $response = $this->postJson('/api/posts', [

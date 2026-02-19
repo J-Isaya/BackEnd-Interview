@@ -18,6 +18,7 @@ class User extends Authenticatable
         'password',
         'bio',
         'avatar',
+        'role',
     ];
 
     protected $hidden = [
@@ -46,5 +47,20 @@ class User extends Authenticatable
     public function uploads(): HasMany
     {
         return $this->hasMany(Upload::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isEditor(): bool
+    {
+        return in_array($this->role, ['admin', 'editor']);
     }
 }

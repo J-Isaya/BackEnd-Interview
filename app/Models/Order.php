@@ -15,6 +15,7 @@ class Order extends Model
         'user_id',
         'status',
         'total',
+        'idempotency_key',
     ];
 
     protected function casts(): array
