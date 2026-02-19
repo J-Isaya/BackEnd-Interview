@@ -10,7 +10,10 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // TODO: Implement admin check
+        if (! $request->user() || ! $request->user()->isAdmin()) {
+            return response()->json(['message' => 'Forbidden — admin access required'], 403);
+        }
+
         return $next($request);
     }
 }

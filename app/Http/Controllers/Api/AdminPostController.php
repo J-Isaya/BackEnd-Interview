@@ -11,7 +11,7 @@ class AdminPostController extends Controller
 {
     public function index(): JsonResponse
     {
-        $posts = Post::with('user')->latest()->get();
+        $posts = Post::with('user')->withTrashed()->latest()->get();
 
         return response()->json([
             'data' => $posts,
@@ -20,10 +20,10 @@ class AdminPostController extends Controller
 
     public function destroy(Post $post): JsonResponse
     {
-        $post->delete();
+        $post->forceDelete();
 
         return response()->json([
-            'message' => 'Post deleted',
+            'message' => 'Post permanently deleted',
         ]);
     }
 

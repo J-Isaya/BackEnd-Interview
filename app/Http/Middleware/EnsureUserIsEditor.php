@@ -10,7 +10,10 @@ class EnsureUserIsEditor
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // TODO: Implement editor check
+        if (! $request->user() || ! $request->user()->isEditor()) {
+            return response()->json(['message' => 'Forbidden — editor access required'], 403);
+        }
+
         return $next($request);
     }
 }

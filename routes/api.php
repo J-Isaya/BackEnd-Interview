@@ -50,7 +50,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/uploads', [FileUploadController::class, 'store']);
     Route::delete('/uploads/{id}', [FileUploadController::class, 'destroy']);
 
-    Route::prefix('admin')->group(function () {
+    Route::middleware('admin')->prefix('admin')->group(function () {
         Route::get('/posts', [AdminPostController::class, 'index']);
         Route::delete('/posts/{post}', [AdminPostController::class, 'destroy']);
         Route::post('/posts/{post}/feature', [AdminPostController::class, 'featureToggle']);
