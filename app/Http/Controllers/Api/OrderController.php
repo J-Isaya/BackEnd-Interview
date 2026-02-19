@@ -37,7 +37,20 @@ class OrderController extends Controller
             'items.*.quantity' => 'required|integer|min:1',
         ]);
 
-        $order = DB::transaction(function () use ($validated, $request) {
+        $idempotencyKey = $request->header('Idempotency-Key');
+
+        if ($idempotencyKey) {
+            $existing = Order::where('idempotency_key', $idempotencyKey)->first();
+            if ($existing) {
+                $existing->load('items.product');
+                return response()->json([
+                    'message' => 'Order already exists',
+                    'data' => $existing,
+                ], 200);
+            }
+        }
+
+        $order = DB::transaction(function () use ($validated, $request, $idempotencyKey) {
             $total = 0;
             $orderItems = [];
 
@@ -57,6 +70,7 @@ class OrderController extends Controller
                 'user_id' => $request->user()->id,
                 'status' => 'pending',
                 'total' => $total,
+                'idempotency_key' => $idempotencyKey,
             ]);
 
             foreach ($orderItems as $itemData) {
