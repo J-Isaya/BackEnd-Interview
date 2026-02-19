@@ -6,18 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $cacheKey = 'products:cursor:' . ($request->query('cursor', 'first'));
-
-        $products = Cache::remember($cacheKey, 300, function () {
-            return Product::orderBy('id')
-                ->cursorPaginate(10);
-        });
+        $products = Product::orderBy('id')->cursorPaginate(10);
 
         return response()->json($products);
     }
@@ -40,8 +34,6 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
-        Cache::flush();
-
         return response()->json([
             'message' => 'Product created successfully',
             'data' => $product,
@@ -59,8 +51,6 @@ class ProductController extends Controller
 
         $product->update($validated);
 
-        Cache::flush();
-
         return response()->json([
             'message' => 'Product updated successfully',
             'data' => $product->fresh(),
@@ -70,8 +60,6 @@ class ProductController extends Controller
     public function destroy(Product $product): JsonResponse
     {
         $product->delete();
-
-        Cache::flush();
 
         return response()->json([
             'message' => 'Product deleted successfully',
