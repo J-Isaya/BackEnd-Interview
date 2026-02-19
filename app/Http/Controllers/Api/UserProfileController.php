@@ -13,7 +13,15 @@ class UserProfileController extends Controller
         $user = auth()->user();
 
         return response()->json([
-            'user' => $user,
+            'data' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'bio' => $user->bio,
+                'avatar' => $user->avatar,
+                'created_at' => $user->created_at,
+                'updated_at' => $user->updated_at,
+            ],
         ]);
     }
 
@@ -21,10 +29,19 @@ class UserProfileController extends Controller
     {
         $user = auth()->user();
 
-        $user->update($request->all());
+        $user->update($request->validated());
 
         return response()->json([
-            'user' => $user,
+            'message' => 'Profile updated successfully',
+            'data' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'bio' => $user->bio,
+                'avatar' => $user->avatar,
+                'created_at' => $user->created_at,
+                'updated_at' => $user->updated_at,
+            ],
         ]);
     }
 }
